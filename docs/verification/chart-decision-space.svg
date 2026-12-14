@@ -1,50 +1,69 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="480" viewBox="0 0 720 480">
-  <rect width="720" height="480" fill="#0f1419"/>
-  <text x="64" y="28" fill="#ffc174" font-size="16" font-family="system-ui" font-weight="600">Decision space · synthetic S01–S10</text>
-  <text x="64" y="44" fill="#a08e7a" font-size="11" font-family="system-ui">jitter_px vs edge_pressure (NOT human participants)</text>
-  <rect x="64" y="48" width="632" height="376" fill="#12171d" stroke="#534434" stroke-opacity="0.4"/>
-  <text x="380" y="448" fill="#a08e7a" font-size="11" text-anchor="middle" font-family="system-ui">jitter_px →</text>
-  <text x="18" y="236" fill="#a08e7a" font-size="11" transform="rotate(-90 18 236)" font-family="system-ui">edge_pressure →</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="480" viewBox="0 0 740 480">
+  <rect width="740" height="480" fill="#0f1419"/>
+  <text x="72" y="28" fill="#ffc174" font-size="16" font-family="system-ui,-apple-system,sans-serif" font-weight="600">Decision space · synthetic profiles S01–S10</text>
+  <text x="72" y="46" fill="#a08e7a" font-size="11" font-family="system-ui,-apple-system,sans-serif">Measured jitter (px) vs. flagged edge zones (simulated trajectories, not human trials)</text>
+  <rect x="72" y="58" width="632" height="344" rx="4" fill="#12171d" stroke="#534434" stroke-opacity="0.45"/>
+  <line x1="96.0" y1="58" x2="96.0" y2="402" stroke="#534434" stroke-opacity="0.28" stroke-dasharray="3 3"/><text x="96.0" y="418" text-anchor="middle" fill="#a08e7a" font-size="10" font-family="ui-monospace,monospace">0</text>
+  <line x1="242.0" y1="58" x2="242.0" y2="402" stroke="#534434" stroke-opacity="0.28" stroke-dasharray="3 3"/><text x="242.0" y="418" text-anchor="middle" fill="#a08e7a" font-size="10" font-family="ui-monospace,monospace">5</text>
+  <line x1="388.0" y1="58" x2="388.0" y2="402" stroke="#534434" stroke-opacity="0.28" stroke-dasharray="3 3"/><text x="388.0" y="418" text-anchor="middle" fill="#a08e7a" font-size="10" font-family="ui-monospace,monospace">10</text>
+  <line x1="534.0" y1="58" x2="534.0" y2="402" stroke="#534434" stroke-opacity="0.28" stroke-dasharray="3 3"/><text x="534.0" y="418" text-anchor="middle" fill="#a08e7a" font-size="10" font-family="ui-monospace,monospace">15</text>
+  <line x1="680.0" y1="58" x2="680.0" y2="402" stroke="#534434" stroke-opacity="0.28" stroke-dasharray="3 3"/><text x="680.0" y="418" text-anchor="middle" fill="#a08e7a" font-size="10" font-family="ui-monospace,monospace">20</text>
+  <line x1="72" y1="378.0" x2="704" y2="378.0" stroke="#534434" stroke-opacity="0.28" stroke-dasharray="3 3"/><text x="62" y="381.5" text-anchor="end" fill="#a08e7a" font-size="10" font-family="ui-monospace,monospace">0</text>
+  <line x1="72" y1="279.3" x2="704" y2="279.3" stroke="#534434" stroke-opacity="0.28" stroke-dasharray="3 3"/><text x="62" y="282.8" text-anchor="end" fill="#a08e7a" font-size="10" font-family="ui-monospace,monospace">1</text>
+  <line x1="72" y1="180.7" x2="704" y2="180.7" stroke="#534434" stroke-opacity="0.28" stroke-dasharray="3 3"/><text x="62" y="184.2" text-anchor="end" fill="#a08e7a" font-size="10" font-family="ui-monospace,monospace">2</text>
+  <line x1="72" y1="82.0" x2="704" y2="82.0" stroke="#534434" stroke-opacity="0.28" stroke-dasharray="3 3"/><text x="62" y="85.5" text-anchor="end" fill="#a08e7a" font-size="10" font-family="ui-monospace,monospace">3</text>
+  <text x="388" y="438" fill="#a08e7a" font-size="11" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif">jitter_px (px) →</text>
+  <text x="20" y="230" fill="#a08e7a" font-size="11" text-anchor="middle" transform="rotate(-90 20 230)" font-family="system-ui,-apple-system,sans-serif">edge zones flagged →</text>
   <g>
-        <circle cx="246.4" cy="330.0" r="9" fill="#ffc174" fill-opacity="0.85" stroke="#0f1419" stroke-width="2"/>
-        <text x="258.4" y="334.0" fill="#d8c3ad" font-size="11" font-family="ui-monospace,monospace">S01</text>
+        
+        <circle cx="331.9" cy="279.3" r="7.5" fill="#ffc174" fill-opacity="0.9" stroke="#0f1419" stroke-width="2"/>
+        <text x="343.9" y="283.3" text-anchor="start" fill="#d8c3ad" font-size="11" font-family="ui-monospace,monospace">S01</text>
       </g>
 <g>
-        <circle cx="341.2" cy="236.0" r="9" fill="#ffc174" fill-opacity="0.85" stroke="#0f1419" stroke-width="2"/>
-        <text x="353.2" y="240.0" fill="#d8c3ad" font-size="11" font-family="ui-monospace,monospace">S02</text>
+        
+        <circle cx="454.6" cy="180.7" r="7.5" fill="#ffc174" fill-opacity="0.9" stroke="#0f1419" stroke-width="2"/>
+        <text x="466.6" y="184.7" text-anchor="start" fill="#d8c3ad" font-size="11" font-family="ui-monospace,monospace">S02</text>
       </g>
 <g>
-        <circle cx="424.0" cy="236.0" r="9" fill="#ffc174" fill-opacity="0.85" stroke="#0f1419" stroke-width="2"/>
-        <text x="436.0" y="240.0" fill="#d8c3ad" font-size="11" font-family="ui-monospace,monospace">S03</text>
+        
+        <circle cx="561.7" cy="180.7" r="7.5" fill="#ffc174" fill-opacity="0.9" stroke="#0f1419" stroke-width="2"/>
+        <text x="573.7" y="184.7" text-anchor="start" fill="#d8c3ad" font-size="11" font-family="ui-monospace,monospace">S03</text>
       </g>
 <g>
-        <circle cx="97.0" cy="236.0" r="9" fill="#4edea3" fill-opacity="0.85" stroke="#0f1419" stroke-width="2"/>
-        <text x="109.0" y="240.0" fill="#d8c3ad" font-size="11" font-family="ui-monospace,monospace">S04</text>
+        <line x1="138.6" y1="180.7" x2="126.6" y2="161.7" stroke="#a08e7a" stroke-opacity="0.55" stroke-width="1"/>
+        <circle cx="138.6" cy="180.7" r="7.5" fill="#4edea3" fill-opacity="0.9" stroke="#0f1419" stroke-width="2"/>
+        <text x="126.6" y="164.7" text-anchor="end" fill="#d8c3ad" font-size="11" font-family="ui-monospace,monospace">S04</text>
       </g>
 <g>
-        <circle cx="105.8" cy="236.0" r="9" fill="#4edea3" fill-opacity="0.85" stroke="#0f1419" stroke-width="2"/>
-        <text x="117.8" y="240.0" fill="#d8c3ad" font-size="11" font-family="ui-monospace,monospace">S05</text>
+        <line x1="150.0" y1="180.7" x2="150.0" y2="201.7" stroke="#a08e7a" stroke-opacity="0.55" stroke-width="1"/>
+        <circle cx="150.0" cy="180.7" r="7.5" fill="#4edea3" fill-opacity="0.9" stroke="#0f1419" stroke-width="2"/>
+        <text x="150.0" y="204.7" text-anchor="middle" fill="#d8c3ad" font-size="11" font-family="ui-monospace,monospace">S05</text>
       </g>
 <g>
-        <circle cx="115.5" cy="236.0" r="9" fill="#4edea3" fill-opacity="0.85" stroke="#0f1419" stroke-width="2"/>
-        <text x="127.5" y="240.0" fill="#d8c3ad" font-size="11" font-family="ui-monospace,monospace">S06</text>
+        <line x1="162.6" y1="180.7" x2="174.6" y2="161.7" stroke="#a08e7a" stroke-opacity="0.55" stroke-width="1"/>
+        <circle cx="162.6" cy="180.7" r="7.5" fill="#4edea3" fill-opacity="0.9" stroke="#0f1419" stroke-width="2"/>
+        <text x="174.6" y="164.7" text-anchor="start" fill="#d8c3ad" font-size="11" font-family="ui-monospace,monospace">S06</text>
       </g>
 <g>
-        <circle cx="183.0" cy="330.0" r="9" fill="#6ec8ff" fill-opacity="0.85" stroke="#0f1419" stroke-width="2"/>
-        <text x="195.0" y="334.0" fill="#d8c3ad" font-size="11" font-family="ui-monospace,monospace">S07</text>
+        
+        <circle cx="249.9" cy="279.3" r="7.5" fill="#6ec8ff" fill-opacity="0.9" stroke="#0f1419" stroke-width="2"/>
+        <text x="261.9" y="283.3" text-anchor="start" fill="#d8c3ad" font-size="11" font-family="ui-monospace,monospace">S07</text>
       </g>
 <g>
-        <circle cx="202.4" cy="424.0" r="9" fill="#6ec8ff" fill-opacity="0.85" stroke="#0f1419" stroke-width="2"/>
-        <text x="214.4" y="428.0" fill="#d8c3ad" font-size="11" font-family="ui-monospace,monospace">S08</text>
+        
+        <circle cx="275.0" cy="378.0" r="7.5" fill="#6ec8ff" fill-opacity="0.9" stroke="#0f1419" stroke-width="2"/>
+        <text x="287.0" y="368.0" text-anchor="start" fill="#d8c3ad" font-size="11" font-family="ui-monospace,monospace">S08</text>
       </g>
 <g>
-        <circle cx="81.4" cy="424.0" r="9" fill="#d8c3ad" fill-opacity="0.85" stroke="#0f1419" stroke-width="2"/>
-        <text x="93.4" y="428.0" fill="#d8c3ad" font-size="11" font-family="ui-monospace,monospace">S09</text>
+        <line x1="118.5" y1="378.0" x2="108.5" y2="359.0" stroke="#a08e7a" stroke-opacity="0.55" stroke-width="1"/>
+        <circle cx="118.5" cy="378.0" r="7.5" fill="#d8c3ad" fill-opacity="0.9" stroke="#0f1419" stroke-width="2"/>
+        <text x="108.5" y="362.0" text-anchor="end" fill="#d8c3ad" font-size="11" font-family="ui-monospace,monospace">S09</text>
       </g>
 <g>
-        <circle cx="91.1" cy="424.0" r="9" fill="#d8c3ad" fill-opacity="0.85" stroke="#0f1419" stroke-width="2"/>
-        <text x="103.1" y="428.0" fill="#d8c3ad" font-size="11" font-family="ui-monospace,monospace">S10</text>
+        <line x1="131.0" y1="378.0" x2="145.0" y2="359.0" stroke="#a08e7a" stroke-opacity="0.55" stroke-width="1"/>
+        <circle cx="131.0" cy="378.0" r="7.5" fill="#d8c3ad" fill-opacity="0.9" stroke="#0f1419" stroke-width="2"/>
+        <text x="145.0" y="362.0" text-anchor="start" fill="#d8c3ad" font-size="11" font-family="ui-monospace,monospace">S10</text>
       </g>
-  <circle cx="64" cy="462" r="5" fill="#ffc174"/><text x="74" y="466" fill="#a08e7a" font-size="10" font-family="system-ui">high_jitter</text><circle cx="224" cy="462" r="5" fill="#4edea3"/><text x="234" y="466" fill="#a08e7a" font-size="10" font-family="system-ui">restricted_rom</text><circle cx="384" cy="462" r="5" fill="#6ec8ff"/><text x="394" y="466" fill="#a08e7a" font-size="10" font-family="system-ui">mixed_impairment</text><circle cx="544" cy="462" r="5" fill="#d8c3ad"/><text x="554" y="466" fill="#a08e7a" font-size="10" font-family="system-ui">baseline_sufficient</text>
+  <circle cx="72" cy="462" r="5" fill="#ffc174"/><text x="82" y="466" fill="#a08e7a" font-size="10.5" font-family="system-ui,-apple-system,sans-serif">high_jitter</text><circle cx="232" cy="462" r="5" fill="#4edea3"/><text x="242" y="466" fill="#a08e7a" font-size="10.5" font-family="system-ui,-apple-system,sans-serif">restricted_rom</text><circle cx="392" cy="462" r="5" fill="#6ec8ff"/><text x="402" y="466" fill="#a08e7a" font-size="10.5" font-family="system-ui,-apple-system,sans-serif">mixed_impairment</text><circle cx="552" cy="462" r="5" fill="#d8c3ad"/><text x="562" y="466" fill="#a08e7a" font-size="10.5" font-family="system-ui,-apple-system,sans-serif">baseline_sufficient</text>
 </svg>

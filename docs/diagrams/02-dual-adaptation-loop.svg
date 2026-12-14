@@ -1,51 +1,74 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="980" height="560" viewBox="0 0 980 560">
-  <rect width="980" height="560" fill="#0f1419"/>
-  <text x="40" y="40" fill="#ffc174" font-family="Georgia, serif" font-size="22" font-weight="600">Closed-Loop Dual-Adaptation Architecture</text>
-  <text x="40" y="62" fill="#a08e7a" font-family="system-ui,sans-serif" font-size="12">Telemetry stays deterministic · GenUI stays schema-constrained · user keeps agency</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="540" viewBox="0 0 980 540">
+  <defs>
+    <marker id="arr-cream" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d8c3ad"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ffc174"/>
+    </marker>
+    <marker id="arr-mint" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4edea3"/>
+    </marker>
+  </defs>
 
-  <!-- Pipeline nodes -->
-  <g font-family="system-ui,sans-serif">
-    <path d="M 36 120 Q 34 118 170 122 Q 304 118 302 130 L 300 200 Q 302 214 170 210 Q 36 214 38 200 Z" fill="#12171d" stroke="#6ec8ff" stroke-width="2"/>
-    <text x="170" y="155" text-anchor="middle" fill="#6ec8ff" font-size="13" font-weight="600">Webcam</text>
-    <text x="170" y="175" text-anchor="middle" fill="#d8c3ad" font-size="11">MediaPipe FaceLandmarker</text>
+  <rect width="980" height="540" fill="#0f1419"/>
 
-    <path d="M 330 120 Q 328 118 464 122 Q 598 118 596 130 L 594 200 Q 596 214 464 210 Q 330 214 332 200 Z" fill="#12171d" stroke="#ffc174" stroke-width="2"/>
-    <text x="464" y="155" text-anchor="middle" fill="#ffc174" font-size="13" font-weight="600">One-Euro Filter</text>
-    <text x="464" y="175" text-anchor="middle" fill="#d8c3ad" font-size="11">Casiez et al. · dwell cursor</text>
+  <text x="40" y="40" fill="#ffc174" font-family="system-ui, -apple-system, sans-serif" font-size="21" font-weight="600">Closed-Loop Dual-Adaptation Architecture</text>
+  <text x="40" y="62" fill="#a08e7a" font-family="system-ui, -apple-system, sans-serif" font-size="12.5">Deterministic telemetry summarizes friction · Zod constrains UI generation · user approves every change</text>
 
-    <path d="M 624 120 Q 622 118 790 122 Q 956 118 954 130 L 952 200 Q 954 214 790 210 Q 624 214 626 200 Z" fill="#12171d" stroke="#4edea3" stroke-width="2"/>
-    <text x="790" y="150" text-anchor="middle" fill="#4edea3" font-size="13" font-weight="600">Deterministic HCI Telemetry</text>
-    <text x="790" y="170" text-anchor="middle" fill="#d8c3ad" font-size="11">jitter · overshoot · Midas · edges</text>
-    <text x="790" y="188" text-anchor="middle" fill="#a08e7a" font-size="10">not raw coords → LLM</text>
+  <!-- Top pipeline row -->
+  <g font-family="system-ui, -apple-system, sans-serif">
+    <rect x="64" y="96" width="236" height="86" rx="12" fill="#171c21" stroke="#6ec8ff" stroke-width="1.8"/>
+    <text x="182" y="128" text-anchor="middle" fill="#6ec8ff" font-size="13.5" font-weight="600">Webcam Head Tracking</text>
+    <text x="182" y="150" text-anchor="middle" fill="#dee3ea" font-size="11.5">MediaPipe FaceLandmarker</text>
+    <text x="182" y="168" text-anchor="middle" fill="#a08e7a" font-size="10.5">Local in-browser yaw / pitch</text>
+
+    <rect x="372" y="96" width="236" height="86" rx="12" fill="#171c21" stroke="#ffc174" stroke-width="1.8"/>
+    <text x="490" y="128" text-anchor="middle" fill="#ffc174" font-size="13.5" font-weight="600">Pointing &amp; Dwell Cursor</text>
+    <text x="490" y="150" text-anchor="middle" fill="#dee3ea" font-size="11.5">1€ filter · magnetic snap</text>
+    <text x="490" y="168" text-anchor="middle" fill="#a08e7a" font-size="10.5">Dwell-to-click controller</text>
+
+    <rect x="680" y="96" width="236" height="86" rx="12" fill="#171c21" stroke="#4edea3" stroke-width="1.8"/>
+    <text x="798" y="128" text-anchor="middle" fill="#4edea3" font-size="13.5" font-weight="600">Deterministic Telemetry</text>
+    <text x="798" y="150" text-anchor="middle" fill="#dee3ea" font-size="11.5">Jitter · overshoots · Midas</text>
+    <text x="798" y="168" text-anchor="middle" fill="#a08e7a" font-size="10.5">Path efficiency · edge stalls (45 Hz)</text>
   </g>
 
-  <!-- arrows top -->
-  <path d="M 302 160 L 328 160" stroke="#d8c3ad" stroke-width="2" marker-end="url(#arrow)"/>
-  <path d="M 596 160 L 622 160" stroke="#d8c3ad" stroke-width="2"/>
+  <!-- Horizontal pipeline arrows -->
+  <line x1="300" y1="139" x2="365" y2="139" stroke="#d8c3ad" stroke-width="2" marker-end="url(#arr-cream)"/>
+  <line x1="608" y1="139" x2="673" y2="139" stroke="#d8c3ad" stroke-width="2" marker-end="url(#arr-cream)"/>
 
-  <!-- LLM box -->
-  <path d="M 220 250 Q 218 248 490 252 Q 760 248 758 262 L 756 340 Q 758 356 490 352 Q 222 356 222 340 Z" fill="#151a12" stroke="#4edea3" stroke-width="2.4"/>
-  <text x="490" y="290" text-anchor="middle" fill="#4edea3" font-family="Georgia, serif" font-size="15">Constrained GenUI LLM (Zod Schema)</text>
-  <text x="490" y="314" text-anchor="middle" fill="#d8c3ad" font-family="system-ui,sans-serif" font-size="12">WCAG-safe registry · fallback composer · Gemini Flash-Lite</text>
+  <!-- Telemetry -> GenUI arrow -->
+  <path d="M 756 182 L 756 208 Q 756 216 748 216 L 620 216 Q 612 216 612 224 L 612 232" fill="none" stroke="#d8c3ad" stroke-width="2" marker-end="url(#arr-cream)"/>
 
-  <path d="M 790 210 Q 790 230 620 255" fill="none" stroke="#a08e7a" stroke-width="1.8" stroke-dasharray="5 4"/>
+  <!-- Middle: Constrained GenUI Engine -->
+  <rect x="240" y="238" width="500" height="88" rx="12" fill="#131c17" stroke="#4edea3" stroke-width="2"/>
+  <text x="490" y="270" text-anchor="middle" fill="#4edea3" font-family="system-ui, -apple-system, sans-serif" font-size="15.5" font-weight="600">Constrained GenUI Engine (Gemini + Zod)</text>
+  <text x="490" y="294" text-anchor="middle" fill="#dee3ea" font-family="system-ui, -apple-system, sans-serif" font-size="12">Emits AdaptedUISpec JSON from 8 accessible components</text>
+  <text x="490" y="313" text-anchor="middle" fill="#a08e7a" font-family="system-ui, -apple-system, sans-serif" font-size="11">Deterministic rule-based fallback if API fails or breaks schema</text>
 
-  <!-- Mixed initiative -->
-  <path d="M 260 390 Q 258 388 490 392 Q 720 388 718 400 L 716 470 Q 718 486 490 482 Q 262 486 262 470 Z" fill="#1a1510" stroke="#ffc174" stroke-width="2.4"/>
-  <text x="490" y="430" text-anchor="middle" fill="#ffc174" font-family="Georgia, serif" font-size="15">Mixed-Initiative Proposal</text>
-  <text x="490" y="454" text-anchor="middle" fill="#d8c3ad" font-family="system-ui,sans-serif" font-size="12">User agency · Accept / Reject · spatial memory preserved</text>
+  <!-- GenUI -> Consent arrow -->
+  <line x1="490" y1="326" x2="490" y2="371" stroke="#d8c3ad" stroke-width="2" marker-end="url(#arr-cream)"/>
 
-  <path d="M 490 352 L 490 388" stroke="#d8c3ad" stroke-width="2"/>
+  <!-- Bottom: Mixed-Initiative Consent -->
+  <rect x="260" y="378" width="460" height="86" rx="12" fill="#1a1510" stroke="#ffc174" stroke-width="2"/>
+  <text x="490" y="410" text-anchor="middle" fill="#ffc174" font-family="system-ui, -apple-system, sans-serif" font-size="15.5" font-weight="600">Mixed-Initiative Proposal</text>
+  <text x="490" y="434" text-anchor="middle" fill="#dee3ea" font-family="system-ui, -apple-system, sans-serif" font-size="12">Explains detected friction before applying any change</text>
+  <text x="490" y="452" text-anchor="middle" fill="#a08e7a" font-family="system-ui, -apple-system, sans-serif" font-size="11">Preview · Apply · Reject · Revert to Baseline anytime</text>
 
-  <!-- Dual feedback -->
-  <path d="M 280 470 Q 120 430 100 220 Q 100 160 160 160" fill="none" stroke="#ffc174" stroke-width="2" stroke-dasharray="7 5"/>
-  <text x="70" y="300" fill="#ffc174" font-family="system-ui,sans-serif" font-size="11" transform="rotate(-70 70 300)">Input Policy</text>
-  <text x="55" y="318" fill="#a08e7a" font-family="system-ui,sans-serif" font-size="10" transform="rotate(-70 55 318)">dwell · snap · filter</text>
+  <!-- Left feedback loop: Input Policy -> Pointing & Dwell Cursor -->
+  <path d="M 260 421 L 122 421 Q 112 421 112 411 L 112 222 Q 112 212 122 212 L 480 212 Q 490 212 490 202 L 490 189" fill="none" stroke="#ffc174" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arr-amber)"/>
+  <rect x="34" y="294" width="156" height="44" rx="8" fill="#0f1419" stroke="#ffc174" stroke-opacity="0.55" stroke-width="1.2"/>
+  <text x="112" y="313" text-anchor="middle" fill="#ffc174" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="600">Input Policy</text>
+  <text x="112" y="329" text-anchor="middle" fill="#a08e7a" font-family="system-ui, -apple-system, sans-serif" font-size="10.5">dwell · snap · 1€ filter</text>
 
-  <path d="M 700 470 Q 860 430 880 280 Q 890 220 820 200" fill="none" stroke="#4edea3" stroke-width="2" stroke-dasharray="7 5"/>
-  <text x="900" y="320" fill="#4edea3" font-family="system-ui,sans-serif" font-size="11" transform="rotate(70 900 320)">UI Layout</text>
-  <text x="915" y="340" fill="#a08e7a" font-family="system-ui,sans-serif" font-size="10" transform="rotate(70 915 340)">components · geometry</text>
+  <!-- Right feedback loop: UI Layout -> Active UI / Next Telemetry Cycle -->
+  <path d="M 720 421 L 858 421 Q 868 421 868 411 L 868 222 Q 868 212 858 212 L 842 212 Q 832 212 832 202 L 832 189" fill="none" stroke="#4edea3" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arr-mint)"/>
+  <rect x="786" y="294" width="164" height="44" rx="8" fill="#0f1419" stroke="#4edea3" stroke-opacity="0.55" stroke-width="1.2"/>
+  <text x="868" y="313" text-anchor="middle" fill="#4edea3" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="600">Adapted UI Layout</text>
+  <text x="868" y="329" text-anchor="middle" fill="#a08e7a" font-family="system-ui, -apple-system, sans-serif" font-size="10.5">components · target size</text>
 
-  <text x="490" y="535" text-anchor="middle" fill="#6ec8ff" font-family="system-ui,sans-serif" font-size="12">Dual adaptation: layout AND pointing policy update together after consent</text>
+  <!-- Footer -->
+  <text x="490" y="514" text-anchor="middle" fill="#6ec8ff" font-family="system-ui, -apple-system, sans-serif" font-size="12.5">Dual adaptation: layout and pointing policy update together once the user accepts.</text>
 </svg>
