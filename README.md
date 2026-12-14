@@ -1,36 +1,29 @@
 # Gaze-Adaptive Constrained Generative UI
 
-**Research tagline:** When tremor and limited neck range pull the UI in opposite directions, one fixed booking screen cannot serve both. This prototype adapts the layout and the gaze pointing behavior together.
+When hand/head tremor and limited neck range pull an interface in opposite directions, one fixed screen cannot serve both. This prototype adapts the UI layout and the head-gaze pointing behavior together.
 
-**Live demo:** https://kimiasmt.github.io/gaze-adaptive-ui/
-
-### Quick links
-
-| | |
-|---|---|
-| **Live demo** | https://kimiasmt.github.io/gaze-adaptive-ui/ |
-| **Adaptation Catalog** | [/gallery](./src/app/gallery) · on demo: https://kimiasmt.github.io/gaze-adaptive-ui/gallery/ |
-| **Gallery PDF** | [`docs/GenUI_Variant_Gallery_Report.pdf`](./docs/GenUI_Variant_Gallery_Report.pdf) |
-| **SPEC** | [`SPEC.md`](./SPEC.md) |
+- **Live demo:** https://kimiasmt.github.io/gaze-adaptive-ui/
+- **Adaptation Catalog:** https://kimiasmt.github.io/gaze-adaptive-ui/gallery/ ([PDF report](./docs/GenUI_Variant_Gallery_Report.pdf))
+- **Initial specification:** [`SPEC.md`](./SPEC.md)
 
 ---
 
-## What this is
+## What this project is
 
-A research prototype for generative interfaces that adapt to what a person can do, using hands free **head gaze** input.
+This is an HCI research prototype exploring ability-based generative interfaces for hands-free **head-gaze** input in the browser. Instead of clicking with a mouse, the user moves a virtual pointer with their head via webcam and pauses on a control to click (**dwell-to-click**).
 
-I defined the **HCI problem**, the **telemetry metrics**, and the **accessibility constraints**, and set up a small evaluation path: a **guided task**, a proposal the user can **accept or reject**, and an optional balanced **pilot runner**.
+I built this project to explore a concrete design question: how can an LLM adapt an interface to a user's motor abilities in real time without breaking accessibility rules or taking control away from the user? I defined the telemetry metrics, the component constraints, a guided calibration task, a consent step before any UI change, and an A/B pilot runner for future user testing.
 
 ---
 
 ## The core HCI problem
 
-The baseline is a dense concert booking screen: small 16px seats and a Confirm button near the edge. That layout creates two needs that fight each other:
+The baseline interface is a dense concert ticket booking screen with small 16px seat circles, a compact 32px ticket dropdown, and a Confirm button tucked into the bottom-right corner. For hands-free head-gaze, this layout creates two needs that fight each other:
 
-- **High tremor** needs larger, more spaced targets and a longer dwell. A step-by-step wizard away from the edges usually helps.
-- **Limited neck range** needs a compact hub near the center of the screen so the head does not travel as far.
+- **High tremor** calls for large, well-spaced targets, a step-by-step flow away from the edges, heavier pointer smoothing, and a longer dwell time so shaky movement does not trigger accidental clicks.
+- **Limited neck range of motion (ROM)** calls for a compact cluster near the center of the screen so the user does not have to rotate their neck toward corners.
 
-One fixed layout cannot serve both well. Neck fatigue can also shift which need matters more during the same session.
+One static layout cannot optimize for both at the same time, and neck fatigue can shift what a person needs mid-session.
 
 ![Why one static UI fails](./docs/diagrams/01-core-tension.svg)
 
@@ -38,138 +31,142 @@ One fixed layout cannot serve both well. Neck fatigue can also shift which need 
 
 ## Two adaptations from the same baseline
 
-| High tremor → spaced wizard | Limited neck range → compact hub |
+| High tremor → spaced wizard | Limited neck range → compact center hub |
 |---|---|
 | ![High tremor GenUI](./docs/genui-gallery/genui-hj-wizard-zones-pills.png) | ![Neck range GenUI](./docs/genui-gallery/genui-rom-hub.png) |
-| **What triggers it:** high jitter, many seat map overshoots | **What triggers it:** struggle near screen edges, low jitter |
-| **Layout:** step wizard with larger zone and seat controls | **Layout:** compact hub near the center of the screen |
-| **Pointing:** longer dwell, stronger snap, heavier smoothing | **Pointing:** keep work in a center safe area, shorter travel |
+| **What triggers it:** high pointer jitter and repeated seat-map overshoots | **What triggers it:** slowdowns or failed dwells near screen edges, with low jitter |
+| **Layout:** step-by-step wizard with large zone cards and discrete ticket pills | **Layout:** compact hub inside the central ~45% of the screen |
+| **Pointing policy:** longer dwell, stronger magnetic snap, heavier smoothing | **Pointing policy:** standard dwell with controls grouped to cut head travel |
 
-Both the **layout** and the **pointing behavior** (dwell, snap, filter) change together, and only after the user accepts the proposal.
+Both the **visual layout** and the **pointing policy** (dwell duration, magnetic snap radius, and 1€ filter smoothing) update together, and only after the user reviews and accepts the proposal.
 
 ---
 
-## System Architecture & Constrained GenUI
+## How the system works
 
 ![Closed-loop dual-adaptation](./docs/diagrams/02-dual-adaptation-loop.svg)
 
-- **Deterministic telemetry** (not raw coordinates → LLM): jitter, overshoots, Midas-touch, path efficiency, and edge stalls are computed client-side so the model reasons over *friction*, not pixels.
-- **Zod-constrained GenUI**: the LLM may only emit WCAG-safe components from a fixed registry; invalid JSON falls back to a rule-based composer.
-- **Mixed-initiative consent**: proposals are shown before apply so spatial memory and user agency are preserved (Accept / Reject).
+1. **Client-side head tracking and telemetry:** MediaPipe `FaceLandmarker` runs locally in the browser (no video leaves the device). Rather than sending raw cursor coordinates to an LLM, a deterministic telemetry engine summarizes motor friction at ~45 Hz:
+   - **Jitter (px):** pointer shake during intentional hover windows (measured before smoothing so the filter does not hide tremor).
+   - **Overshoots:** entering a target, slipping off before dwell finishes, and re-entering shortly after.
+   - **Midas-touch errors:** unintended dwell-clicks followed immediately by a correction or reset.
+   - **Path efficiency & edge struggle:** extra travel between clicks and stalls near outer screen zones.
+2. **Schema-constrained UI generation:** Gemini receives the structured telemetry summary and outputs a JSON `AdaptedUISpec`. A strict **Zod** schema restricts the model to 8 pre-built, accessible React components and bounded numeric ranges. If the API times out or returns invalid JSON, a deterministic rule-based composer generates a valid spec from the same metrics.
+3. **Mixed-initiative consent:** Silent UI mutations can break spatial memory. Before anything changes, the app explains what friction it detected and lets the user preview, apply, reject, or revert to the baseline screen at any point.
 
 ---
 
-## Application Scope (Personalization & CX Diagnostics)
+## Personal vs. crowd-informed layouts
 
-![Two research horizons](./docs/diagrams/03-application-scope.svg)
+![Application scope](./docs/diagrams/03-application-scope.svg)
 
-1. **Real-time individual personalization** — ability-based assistive UI as a browser accessibility proxy for diverse motor abilities and fatigue.
-2. **Automated UX friction diagnostics** — aggregate hotspot frictions across sessions to inform product / CX iteration (crowd-informed layouts), without claiming crowd ≻ personal.
+At the end of the guided task, the app generates two proposals side by side:
+
+1. **Personal adaptation:** tailored to the telemetry from the user's own session.
+2. **Crowd-informed layout:** generated by aggregating friction hotspots across prior sessions stored locally (seeded with four diverse profiles on first run).
+
+Showing both highlights an important distinction: aggregated telemetry is useful for spotting general UX bottlenecks on a page, but individual motor needs diverge enough that a crowd average should not replace personal adaptation.
 
 ---
 
-## 10-Profile Synthetic Verification & Theoretical Fitts's Law Evaluation
+## Synthetic verification & Fitts's Law modeling
 
-> **Label:** *Synthetic Algorithmic Verification & Theoretical Motor Cost Modeling* — **not** human-subject trials.  
-> The in-app **Pilot Study** runner (`PilotStudyModal`: counterbalanced A/B, NASA-TLX, CSV export) is prepared for a follow-up human pilot.
+> **Note on scope:** The results below test the **routing logic, schema safety, and theoretical geometry** using 10 simulated trajectories (`S01`–`S10`). They are **not** human-subject trials. An in-app counterbalanced A/B runner (`PilotStudyModal` with NASA-TLX and CSV export) is included for follow-up human testing.
 
-Run locally:
+You can reproduce the verification run locally:
 
 ```bash
-npm run verify   # uses Bun to execute scripts/run-verification.ts
+npm run verify   # runs scripts/run-verification.ts with Bun
 ```
 
-Artifacts land in [`docs/verification/`](./docs/verification/): `results.json`, `results.csv`, and three charts.
+This feeds 10 synthetic pointer trajectories through the real `TelemetryEngine`, runs the adaptation pipeline, and writes `results.json`, `results.csv`, and three SVG plots to [`docs/verification/`](./docs/verification/).
 
-Metrics are produced **organically** by feeding synthetic trajectories through `TelemetryEngine` (no post-hoc metric overrides). The table reports both the deterministic **composer** archetype and the **final** adapted-spec archetype used for Fitts geometry.
+To estimate geometric motor effort on a 1440×900 viewport, the script computes:
+- **Fitts's Law Index of Difficulty (Σ ID, in bits):** Shannon $ID = \log_2(D/W + 1)$ summed across the booking steps, where $D$ is distance and $W$ is target size (lower means easier target acquisition).
+- **Max neck reach (%):** distance from the center of the screen to the furthest target, expressed as a percentage of the screen's half-diagonal (lower means less head rotation).
 
-### Summary table (latest `npm run verify` run)
+### Results across 10 synthetic profiles
 
-| ID | Composer → Final | Jitter | Overshoots | Midas | Edge | Baseline Σ ID | Adapted Σ ID | Neck % B→A | Layout |
-|----|------------------|--------|------------|-------|------|---------------|--------------|------------|--------|
-| S01 | high_jitter → high_jitter | 8.08 | 9 | 0 | 1 | 12.00 | 4.20 | 90→23 | step_wizard |
-| S02 | high_jitter → high_jitter | 12.28 | 15 | 1 | 2 | 12.00 | 4.20 | 90→23 | step_wizard |
-| S03 | high_jitter → high_jitter | 15.95 | 18 | 1 | 2 | 12.00 | 4.15 | 90→23 | step_wizard |
-| S04 | restricted_rom → restricted_rom | 1.46 | 0 | 0 | 2 | 12.00 | 3.23 | 90→17 | compact_center_hub |
-| S05 | restricted_rom → restricted_rom | 1.85 | 0 | 0 | 2 | 12.00 | 3.23 | 90→17 | compact_center_hub |
-| S06 | restricted_rom → restricted_rom | 2.28 | 0 | 0 | 2 | 12.00 | 3.23 | 90→17 | compact_center_hub |
-| S07 | mixed_impairment → restricted_rom* | 5.27 | 6 | 3 | 1 | 12.00 | 3.23 | 90→17 | compact_center_hub |
-| S08 | mixed_impairment → mixed_impairment | 6.13 | 6 | 4 | 0 | 12.00 | 4.53 | 90→23 | step_wizard |
-| S09 | baseline_sufficient → baseline_sufficient | 0.77 | 0 | 0 | 0 | 12.00 | 5.08 | 90→30 | single_column_large |
-| S10 | baseline_sufficient → baseline_sufficient | 1.20 | 0 | 0 | 0 | 12.00 | 5.08 | 90→30 | single_column_large |
+| ID | Composer → Final spec | Jitter (px) | Overshoots | Midas | Edge zones | Baseline Σ ID | Adapted Σ ID | Max neck % (B→A) | Final layout |
+|---|---|---|---|---|---|---|---|---|---|
+| S01 | high_jitter → high_jitter | 8.08 | 9 | 0 | 1 | 12.00 | 4.20 | 90% → 23% | step_wizard |
+| S02 | high_jitter → high_jitter | 12.28 | 15 | 1 | 2 | 12.00 | 4.20 | 90% → 23% | step_wizard |
+| S03 | high_jitter → high_jitter | 15.95 | 18 | 1 | 2 | 12.00 | 4.15 | 90% → 23% | step_wizard |
+| S04 | restricted_rom → restricted_rom | 1.46 | 0 | 0 | 2 | 12.00 | 3.23 | 90% → 17% | compact_center_hub |
+| S05 | restricted_rom → restricted_rom | 1.85 | 0 | 0 | 2 | 12.00 | 3.23 | 90% → 17% | compact_center_hub |
+| S06 | restricted_rom → restricted_rom | 2.28 | 0 | 0 | 2 | 12.00 | 3.23 | 90% → 17% | compact_center_hub |
+| S07 | mixed_impairment → restricted_rom* | 5.27 | 6 | 3 | 1 | 12.00 | 3.23 | 90% → 17% | compact_center_hub |
+| S08 | mixed_impairment → mixed_impairment | 6.13 | 6 | 4 | 0 | 12.00 | 4.53 | 90% → 23% | step_wizard |
+| S09 | baseline_sufficient → baseline_sufficient | 0.77 | 0 | 0 | 0 | 12.00 | 5.08 | 90% → 30% | single_column_large |
+| S10 | baseline_sufficient → baseline_sufficient | 1.20 | 0 | 0 | 0 | 12.00 | 5.08 | 90% → 30% | single_column_large |
 
-\*S07: deterministic composer routed `mixed_impairment`; Live LLM emitted a valid `restricted_rom` spec (Zod OK) — both columns are reported transparently.
+*\*On S07, the rule-based composer classified the profile as `mixed_impairment`, while the live LLM chose a valid `restricted_rom` hub layout because of the outer-edge struggle. Both columns are shown for transparency.*
 
-**Archetype routing accuracy (deterministic composer vs labeled synthetic kind): 100%** on S01–S10. Fitts cost uses Shannon $ID = \log_2(D/W + 1)$ on a fixed 1440×900 booking path.
-
-**Live LLM / schema:** 4/10 profiles returned `Live LLM`; Zod validation pass **10/10** on the final `AdaptedUISpec` (fallback composer used when Gemini was unavailable or non-conforming).
+- **Rule-composer routing:** 10/10 profiles matched their expected synthetic category.
+- **LLM & schema safety:** In this run against `gemini-3.5-flash-lite`, 4/10 profiles used the live LLM response directly, 2 hit temporary HTTP 503 overload, and 4 returned a layout mode name outside the allowed enum (which Zod caught and routed to the deterministic fallback). All 10 final specs passed validation.
 
 ![Decision space](./docs/verification/chart-decision-space.svg)
 
 ![Fitts cost](./docs/verification/chart-fitts-cost.svg)
 
-![LLM / routing reliability](./docs/verification/chart-llm-reliability.svg)
+![LLM and routing reliability](./docs/verification/chart-llm-reliability.svg)
 
 ---
 
-## Grounded HCI Literature & Research Ethics
+## Theoretical grounding & limitations
 
-- **Wobbrock et al.** — *Ability-Based Design*: design for what people *can* do; adapt systems to abilities rather than forcing users to adapt.
-- **Gajos et al.** — *SUPPLE*: automatic UI generation from user motor/vision models under preference and performance constraints.
-- **Casiez et al. (CHI 2012)** — *1€ Filter*: adaptive low-pass smoothing for noisy interactive systems (implemented in `oneEuroFilter.ts`).
+This prototype builds directly on three pieces of HCI work:
 
-### Limitations & Ethics
+- **Ability-Based Design** (Wobbrock et al., 2011): shifting the burden of adaptation from the user to the interface.
+- **SUPPLE** (Gajos et al., 2004–2010): treating UI generation as optimization over a user's motor capabilities and device constraints.
+- **1€ Filter** (Casiez et al., CHI 2012): speed-adaptive low-pass filtering that reduces jitter at rest without adding heavy lag during movement (implemented in [`oneEuroFilter.ts`](./src/lib/tracking/oneEuroFilter.ts)).
 
-Synthetic simulations and non-disabled pilot tests only establish **technical feasibility**. They **never** replace **co-design** with people with motor impairments (*Nothing About Us Without Us*). Claims about clinical benefit, diagnosis, or “better for disabled users” are out of scope for this prototype.
+### Limitations & research ethics
 
----
-
-## Future Research Questions
-
-1. How should **WebXR / spatial panels** re-express the same dual-adaptation loop when pointing is mid-air rather than head-gaze on a 2D viewport?
-2. Can **longitudinal neck-fatigue models** predict mid-session ROM collapse and trigger proactive compact-hub proposals without false alarms?
-3. What is a safe architecture for **client-side DOM transcoding** of arbitrary third-party sites under the same Zod-constrained GenUI + mixed-initiative consent model?
+Simulated tremor/ROM perturbations and geometric Fitts models only show that the software pipeline works as intended. They do not substitute for empirical studies or co-design with people with motor impairments. Any claim about real-world clinical or assistive benefit requires participatory evaluation with target users.
 
 ---
 
-## Local Development & Deployment
+## Open questions I want to explore next
+
+1. **Mid-session fatigue:** Neck range and steadiness change over time. How can the system detect gradual fatigue during a session and suggest a more compact layout without interrupting the user with false alarms?
+2. **Adapting existing web pages:** Here the LLM picks from 8 hand-crafted booking components. How could the same schema-constrained, consent-first approach adapt arbitrary third-party DOM structures safely?
+3. **3D / spatial interfaces:** In WebXR or head-worn displays where head pose is already tied to the camera or viewport, how does this dual layout-and-pointing adaptation translate?
+
+---
+
+## Running locally
 
 ### Requirements
 
-- Node.js 20+ (Bun recommended for `npm run verify`)
-- Chrome + laptop webcam for head-gaze
-- [Google AI Studio](https://aistudio.google.com/apikey) key (optional; deterministic composer always works)
+- Node.js 20+ (Bun is used if you want to run `npm run verify`)
+- Chrome with a laptop webcam for head tracking (a mouse simulator mode is also built in)
+- Optional: a [Google AI Studio](https://aistudio.google.com/apikey) API key for live Gemini calls (without a key, the app uses the deterministic rule-based composer)
 
 ### Setup
 
 ```bash
 npm install
 cp .env.example .env.local
-# set NEXT_PUBLIC_GEMINI_API_KEY=…
-# leave NEXT_PUBLIC_BASE_PATH empty for local dev
+# Optional: set NEXT_PUBLIC_GEMINI_API_KEY in .env.local
+# Keep NEXT_PUBLIC_BASE_PATH empty for local development
 npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
 
-### Usage
+### How to try it
 
-1. First load: **Enable webcam** or **Use mouse simulator**.
-2. Interact → **Analyze Telemetry** (Live LLM via Gemini) or start the **guided task**.
-3. Open **Adaptation Catalog** in the header (or `/gallery`).
-4. Researcher drawer: perturbations (`Simulate Restricted Neck ROM`), pilot study, CSV export.
+1. Choose **Enable webcam** (press `Space` anytime to recenter your neutral head pose) or **Use mouse simulator**.
+2. Click **Start test** in the left panel to unlock the booking map. Complete 2–6 short booking rounds so the telemetry stabilizes, then press **Confirm** on the final pass.
+3. Review the **Personal** and **Crowd-informed** UI proposals side by side, preview them, and apply one. Once you complete the guided task once, free exploration and **Analyze Telemetry** unlock.
+4. Browse all 7 canonical layouts directly in the **Adaptation Catalog** (`/gallery`).
+5. Press `Cmd+Shift+D` (or click **Research** in the top-right corner) to inspect live telemetry, turn on synthetic `High Jitter` or `Restricted Neck ROM` perturbations, inspect the JSON input/output, or run the counterbalanced A/B **Pilot Study** modal.
 
-### Deploy — GitHub Pages
+### Deployment (GitHub Pages)
 
-Static export (`output: "export"`). Live LLM calls Gemini from the browser.
-
-1. Push to GitHub (public).
-2. **Settings → Pages → Source: GitHub Actions**.
-3. Add Actions secret `NEXT_PUBLIC_GEMINI_API_KEY`.
-4. Restrict the key by HTTP referrer to your Pages origin + `http://localhost:3000/*`.
-5. Push to `main` → **Deploy GitHub Pages** publishes  
-   https://kimiasmt.github.io/gaze-adaptive-ui/ .
+The app builds as a static export (`output: "export"`) and calls Gemini from the browser when configured. Pushing to `main` triggers [`.github/workflows/deploy-pages.yml`](./.github/workflows/deploy-pages.yml); if adding `NEXT_PUBLIC_GEMINI_API_KEY` as a repository secret, restrict the key by HTTP referrer in Google AI Studio to your GitHub Pages URL and `http://localhost:3000/*`.
 
 ## License
 
-MIT — research prototype.
+MIT
